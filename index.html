@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game of Life — Conway's cellular automaton in your browser</title>
+<meta name="description" content="Play Conway's Game of Life: draw cells, drop classic patterns like gliders and the glider gun, change speed, wrap the edges, try other rules like HighLife and Seeds, and import or export RLE pattern files.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Game of Life</h1><p>Simple rules, surprising life</p></header>
+<main>
+<section class="card">
+  <div class="row"><button class="primary" id="play" type="button">Play</button><button id="step" type="button">Step</button><button id="clear" type="button">Clear</button><button id="rand" type="button">Random</button>
+    <label class="field">Speed<input id="speed" type="range" min="1" max="60" value="15"></label>
+    <label class="field">Cell size<select id="size"><option value="6">Small</option><option value="10" selected>Medium</option><option value="16">Large</option></select></label></div>
+  <div class="row">
+    <label class="field">Add pattern<select id="pat"><option value="">Choose…</option></select></label>
+    <label class="field">Rule<select id="rule"></select></label>
+    <label class="field"><span><input id="wrap" type="checkbox" checked> Wrap edges</span></label>
+    <label class="field"><span><input id="trail" type="checkbox"> Show trails</span></label>
+  </div>
+  <canvas id="cv" width="800" height="500" aria-label="Life grid. Click or drag to draw cells."></canvas>
+  <div class="stats"><span id="gen">Generation 0</span><span id="pop">Population 0</span><span class="note">Click or drag to draw. Right-click or hold Shift to erase.</span></div>
+</section>
+<section class="card"><h2>Rules</h2><p>Each cell looks at its 8 neighbours. In the classic rule (B3/S23) an empty cell with exactly 3 live neighbours is born, and a live cell with 2 or 3 live neighbours survives. Every other cell is empty in the next generation.</p></section>
+<section class="card"><h2>Import or export RLE</h2><textarea id="rle" spellcheck="false" placeholder="Paste an RLE pattern here"></textarea><div class="row"><button id="imp" type="button">Load pattern</button><button id="exp" type="button">Export current</button><span class="note" id="rmsg"></span></div></section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/game-of-life">Source on GitHub</a> · MIT</footer>
+<script src="life.js"></script><script src="app.js"></script>
+</body></html>

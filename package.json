@@ -1,0 +1,1 @@
+{ "name": "game-of-life", "version": "1.0.0", "private": true, "description": "Conway's Game of Life with patterns, rules, wrap and RLE import/export", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }
