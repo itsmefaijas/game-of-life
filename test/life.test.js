@@ -21,3 +21,19 @@ test('rules and RLE', () => {
   assert.equal(L.parseRLE('#N Glider\nx = 3, y = 3, rule = B3/S23\nbo$2bo$3o!').rule, 'B3/S23');
   assert.equal(L.parseRLE(L.PATTERNS['Glider gun']).cells.length, 36);
 });
+test('new patterns behave', () => {
+  for (const n of ['Block', 'Beehive', 'Loaf']) { const g = from(n, 8, 8, 2, 2); assert.deepEqual(Array.from(L.step(g).c), Array.from(g.c), n); }
+  let m = from('Middleweight spaceship', 30, 12, 2, 3); const p0 = L.population(m); for (let i = 0; i < 4; i++) m = L.step(m); assert.equal(L.population(m), p0);
+  let h = from('Heavyweight spaceship', 30, 12, 2, 3); const q0 = L.population(h); for (let i = 0; i < 4; i++) h = L.step(h); assert.equal(L.population(h), q0);
+  let pd = from('Pentadecathlon', 20, 20, 5, 8); const s = Array.from(pd.c); pd = L.run(pd, null, false, 15); assert.deepEqual(Array.from(pd.c), s);
+});
+test('rotate, flip, verdict, ages, links', () => {
+  const gl = L.parseRLE(L.PATTERNS.Glider).cells; let r = gl; for (let i = 0; i < 4; i++) r = L.rotate(r); assert.deepEqual(r.map(String).sort(), gl.map(String).sort());
+  assert.deepEqual(L.bounds(L.rotate(L.parseRLE('3o!').cells)), { w: 1, h: 3 }); assert.deepEqual(L.flip(L.flip(gl)).map(String).sort(), gl.map(String).sort());
+  let g = from('Blinker', 5, 5, 1, 2); const hs = []; for (let i = 0; i < 4; i++) { hs.push(L.hash(g)); g = L.step(g); }
+  assert.deepEqual(L.verdict(hs, 3), { kind: 'cycle', period: 2, text: 'Repeats every 2 generations.' });
+  assert.equal(L.verdict(['a', 'a'], 4).kind, 'still'); assert.equal(L.verdict(['a'], 0).kind, 'dead'); assert.equal(L.verdict(['a', 'b'], 4).kind, 'running');
+  const block = L.place(L.make(4, 4), [[1, 1], [2, 1], [1, 2], [2, 2]], 0, 0); let a = L.ages(null, block); a = L.ages(a, block); assert.equal(a[5], 2); assert.equal(a[0], 0);
+  const link = L.toLink(gl, 'B36/S23'), back = L.fromLink(link); assert.equal(back.rule, 'B36/S23'); assert.deepEqual(back.cells.map(String).sort(), gl.map(String).sort());
+  assert.equal(L.fromLink('%%%'), null); assert.equal(L.fromLink(encodeURIComponent('nope|o!')), null);
+});

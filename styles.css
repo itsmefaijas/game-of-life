@@ -96,3 +96,7 @@ footer a{color:var(--blue);font-weight:600}
 canvas#cv{display:block;margin:.6rem auto;max-width:100%;background:#05121f;border-radius:.4rem;touch-action:none;cursor:crosshair}
 .stats{display:flex;gap:1.2rem;flex-wrap:wrap;font-variant-numeric:tabular-nums}
 textarea#rle{width:100%;min-height:6rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem}
+
+/* v3 features */
+#spark{width:100%;height:50px;display:block;margin-top:.4rem;background:rgba(30,159,230,.06);border-radius:var(--r-sm)}
+.verdict{color:var(--ok);font-weight:600}

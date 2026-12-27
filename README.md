@@ -7,8 +7,13 @@ John Conway's Game of Life in the browser. Draw cells, drop in classic patterns,
 ## Features
 
 - Draw and erase with mouse, pen or finger (right-click or Shift to erase)
-- Pattern library: glider, blinker, toad, beacon, pulsar, lightweight spaceship, R-pentomino, acorn, diehard and the glider gun
-- Play, pause, single step, speed and cell size; stops by itself when the pattern becomes still
+- Pattern library: block, beehive, loaf, glider, blinker, toad, beacon, pulsar, pentadecathlon, light, middle and heavy spaceships, R-pentomino, pi-heptomino, acorn, diehard and the glider gun
+- Stamp mode: click to place the chosen pattern anywhere, turn it (R) or mirror it first
+- Step back up to 200 generations (←), jump ahead 10 or 100, Space to play or pause
+- Tells you when the pattern dies out, settles into a still life, or repeats, with its period
+- A population graph, and cells coloured by how long they have lived
+- Type any Life-like rule (such as B36/S23), copy a link that opens your pattern, save a PNG
+- Play, pause, single step, speed and cell size; stops by itself when the pattern becomes still or dies
 - Wrap-around edges (a torus) or fixed edges, optional trails
 - Rules: Conway B3/S23, HighLife, Seeds, Day & Night, Maze
 - Import and export RLE, the standard Life pattern format

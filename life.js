@@ -58,6 +58,30 @@
     'Lightweight spaceship': 'bo2bo$o4b$o3bo$4o!', 'R-pentomino': 'b2o$2o$bo!', 'Acorn': 'bo5b$3bo3b$2o2b3o!', 'Diehard': '6bob$2o6b$bo3b3o!',
     'Glider gun': '24bo$22bobo$12b2o6b2o12b2o$11bo3bo4b2o12b2o$2o8bo5bo3b2o$2o8bo3bob2o4bobo$10bo5bo7bo$11bo3bo$12b2o!'
   };
+  PATTERNS['Block'] = '2o$2o!'; PATTERNS['Beehive'] = 'b2o$o2bo$b2o!'; PATTERNS['Loaf'] = 'b2o$o2bo$bobo$2bo!';
+  PATTERNS['Middleweight spaceship'] = '3bo2b$bo3bo$o5b$o4bo$5ob!'; PATTERNS['Heavyweight spaceship'] = '3b2o2b$bo4bo$o6b$o5bo$6o!';
+  PATTERNS['Pentadecathlon'] = '2bo4bo2b$2ob4ob2o$2bo4bo2b!'; PATTERNS['Pi-heptomino'] = '3o$obo$obo!';
+  /** turn a list of [x,y] a quarter turn clockwise, and mirror it */
+  function norm(cells) { if (!cells.length) return []; var mx = Math.min.apply(null, cells.map(function (c) { return c[0]; })), my = Math.min.apply(null, cells.map(function (c) { return c[1]; })); return cells.map(function (c) { return [c[0] - mx, c[1] - my]; }); }
+  function rotate(cells) { return norm(cells.map(function (c) { return [-c[1], c[0]]; })); }
+  function flip(cells) { return norm(cells.map(function (c) { return [-c[0], c[1]]; })); }
+  function bounds(cells) { if (!cells.length) return { w: 0, h: 0 }; var n = norm(cells); return { w: Math.max.apply(null, n.map(function (c) { return c[0]; })) + 1, h: Math.max.apply(null, n.map(function (c) { return c[1]; })) + 1 }; }
+  /** a short fingerprint of the grid, to spot repeats */
+  function hash(g) { var h1 = 2166136261, h2 = 0; for (var i = 0; i < g.c.length; i++) if (g.c[i]) { h1 = Math.imul(h1 ^ i, 16777619) >>> 0; h2 = (h2 + i * 2654435761) >>> 0; } return h1.toString(36) + '.' + h2.toString(36); }
+  /** history of fingerprints → what the pattern is doing now */
+  function verdict(hashes, pop) {
+    if (pop === 0) return { kind: 'dead', text: 'Everything has died out.' };
+    var last = hashes[hashes.length - 1];
+    for (var p = 1; p <= Math.min(60, hashes.length - 1); p++) if (hashes[hashes.length - 1 - p] === last) return p === 1 ? { kind: 'still', period: 1, text: 'Settled into a still life.' } : { kind: 'cycle', period: p, text: 'Repeats every ' + p + ' generations.' };
+    return { kind: 'running', text: '' };
+  }
+  /** cell ages: how many generations each live cell has stayed alive */
+  function ages(prev, g) { var a = new Uint16Array(g.c.length); for (var i = 0; i < g.c.length; i++) a[i] = g.c[i] ? Math.min(65535, ((prev && prev[i]) || 0) + 1) : 0; return a; }
+  /** jump n generations at once */
+  function run(g, r, wrap, n) { for (var i = 0; i < n; i++) g = step(g, r, wrap); return g; }
+  /** a pattern for a link: rule and RLE body, made safe for a URL */
+  function toLink(cells, r) { var t = toRLE(cells, r).split('\n'), body = t.slice(1).join(''); return encodeURIComponent((r || 'B3/S23') + '|' + body); }
+  function fromLink(s) { try { var p = decodeURIComponent(s).split('|'); if (p.length !== 2) return null; rule(p[0]); return { rule: p[0], cells: parseRLE(p[1]).cells }; } catch (e) { return null; } }
   function random(g, density, r) { r = r || Math.random; for (var i = 0; i < g.c.length; i++) g.c[i] = r() < density ? 1 : 0; return g; }
-  return { RULES: RULES, PATTERNS: PATTERNS, rule: rule, make: make, step: step, population: population, parseRLE: parseRLE, toRLE: toRLE, place: place, alive: alive, random: random };
+  return { rotate: rotate, flip: flip, bounds: bounds, hash: hash, verdict: verdict, ages: ages, run: run, toLink: toLink, fromLink: fromLink, RULES: RULES, PATTERNS: PATTERNS, rule: rule, make: make, step: step, population: population, parseRLE: parseRLE, toRLE: toRLE, place: place, alive: alive, random: random };
 });

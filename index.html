@@ -16,7 +16,7 @@
 <header class="top"><h1>Game of Life</h1><p>Simple rules, surprising life</p></header>
 <main>
 <section class="card">
-  <div class="row"><button class="primary" id="play" type="button">Play</button><button id="step" type="button">Step</button><button id="clear" type="button">Clear</button><button id="rand" type="button">Random</button>
+  <div class="row"><button class="primary" id="play" type="button">Play</button><button id="step" type="button">Step</button><button id="clear" type="button">Clear</button><button id="rand" type="button">Random</button><button id="back" type="button" disabled>◀ Back</button><button id="skip10" type="button">+10</button><button id="skip100" type="button">+100</button>
     <label class="field">Speed<input id="speed" type="range" min="1" max="60" value="15"></label>
     <label class="field">Cell size<select id="size"><option value="6">Small</option><option value="10" selected>Medium</option><option value="16">Large</option></select></label></div>
   <div class="row">
@@ -24,12 +24,18 @@
     <label class="field">Rule<select id="rule"></select></label>
     <label class="field"><span><input id="wrap" type="checkbox" checked> Wrap edges</span></label>
     <label class="field"><span><input id="trail" type="checkbox"> Show trails</span></label>
+    <label class="field"><span><input id="age" type="checkbox"> Colour by age</span></label>
+  </div>
+  <div class="row">
+    <label class="field"><span><input id="stamp" type="checkbox"> Click to stamp the chosen pattern</span></label><button id="rot" type="button">⟳ Rotate</button><button id="flip" type="button">⇋ Mirror</button><span class="note" id="stampName"></span>
+    <label class="field">Your own rule<input id="myRule" placeholder="e.g. B36/S23" size="12"></label><button id="useRule" type="button">Use rule</button>
   </div>
   <canvas id="cv" width="800" height="500" aria-label="Life grid. Click or drag to draw cells."></canvas>
-  <div class="stats"><span id="gen">Generation 0</span><span id="pop">Population 0</span><span class="note">Click or drag to draw. Right-click or hold Shift to erase.</span></div>
+  <canvas id="spark" width="800" height="50" aria-label="Population over time"></canvas>
+  <div class="stats"><span id="gen">Generation 0</span><span id="pop">Population 0</span><span id="verdict" class="verdict"></span><span class="note">Click or drag to draw. Right-click or hold Shift to erase.</span></div>
 </section>
 <section class="card"><h2>Rules</h2><p>Each cell looks at its 8 neighbours. In the classic rule (B3/S23) an empty cell with exactly 3 live neighbours is born, and a live cell with 2 or 3 live neighbours survives. Every other cell is empty in the next generation.</p></section>
-<section class="card"><h2>Import or export RLE</h2><textarea id="rle" spellcheck="false" placeholder="Paste an RLE pattern here"></textarea><div class="row"><button id="imp" type="button">Load pattern</button><button id="exp" type="button">Export current</button><span class="note" id="rmsg"></span></div></section>
+<section class="card"><h2>Import or export RLE</h2><textarea id="rle" spellcheck="false" placeholder="Paste an RLE pattern here"></textarea><div class="row"><button id="imp" type="button">Load pattern</button><button id="exp" type="button">Export current</button><button id="link" type="button">Copy link</button><button id="png" type="button">Save PNG</button><span class="note" id="rmsg"></span></div></section>
 </main>
 <footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/game-of-life">Source on GitHub</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>
 <script src="life.js"></script><script src="app.js"></script>
